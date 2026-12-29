@@ -17,10 +17,11 @@ function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.8;
+  renderer.toneMappingExposure = 0.85;
   const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Rotatable 3D model of the outside of the amplifier. Use the buttons below to choose a side.');
+  canvas.setAttribute('aria-label', 'Rotatable 3D model of the outside of the amplifier. Turn it with the arrow keys, zoom with plus and minus, or use the buttons below.');
 
   const scene = new T.Scene();
   scene.environment = new T.PMREMGenerator(renderer).fromScene(new T.RoomEnvironment(), 0.04).texture;
@@ -29,6 +30,12 @@ function start() {
   const camera = new T.PerspectiveCamera(28, 1, 0.1, 60);
   key.position.set(-2.5, 5, 1);       // the lamp follows the viewer, so every side is lit
   camera.add(key, key.target);
+  for (const x of [-7, 7]) {          // two lamps behind the box draw its edges against the dark
+    const rim = new T.DirectionalLight(0xdfeaf2, 2.2);
+    rim.position.set(x, 3, -14);
+    camera.add(rim, rim.target);
+    rim.target.position.set(0, 0, -7);
+  }
   key.target.position.set(0, 0, -10);
   scene.add(camera);
   const controls = new T.OrbitControls(camera, canvas);
@@ -40,7 +47,7 @@ function start() {
   let zoom = 1, queued = false, moving = 0;
   const fit = () => {                 // distance at which the whole box is in view from any side
     const half = Math.tan((camera.fov * Math.PI) / 360);
-    return Math.max(3.5 / (half * camera.aspect), 2.75 / half) / zoom;
+    return Math.max(3.5 / (half * camera.aspect), 2.6 / half) / zoom;
   };
   const draw = () => {
     queued = false;
@@ -51,19 +58,27 @@ function start() {
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   const setDistance = () => { camera.position.setLength(fit()); ask(); };
 
-  function look(name) {
+  function look(name) { glide(new T.Spherical().setFromVector3(new T.Vector3(...VIEWS[name]))); }
+  let goal = null;                    // where a running turn will end, so that quick key presses add up
+  function nudge(dt, dp) {
+    const s = goal || new T.Spherical().setFromVector3(camera.position);
+    mark(null);
+    glide(new T.Spherical(1, Math.min(3.1, Math.max(0.02, s.phi + dp)), s.theta + dt), 260);
+  }
+
+  function glide(to, ms = 650) {
     const from = new T.Spherical().setFromVector3(camera.position);
-    const to = new T.Spherical().setFromVector3(new T.Vector3(...VIEWS[name]));
+    goal = to;
     let turn = to.theta - from.theta;
     turn -= Math.round(turn / (2 * Math.PI)) * 2 * Math.PI;
-    const id = ++moving, t0 = performance.now(), span = calm ? 0 : 650;
+    const id = ++moving, t0 = performance.now(), span = calm ? 0 : ms;
     const step = (now) => {
       if (id !== moving) return;
       const k = span ? Math.min(1, Math.max(0, (now - t0) / span)) : 1, e = 1 - (1 - k) ** 3;
       camera.position.setFromSphericalCoords(fit(), from.phi + (to.phi - from.phi) * e, from.theta + turn * e);
       camera.lookAt(0, 0, 0);
       ask();
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) requestAnimationFrame(step); else goal = null;
     };
     requestAnimationFrame(step);
   }
@@ -79,12 +94,19 @@ function start() {
 
   const mark = (name) => bar.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
   controls.addEventListener('change', ask);
-  controls.addEventListener('start', () => { moving++; mark(null); });
+  controls.addEventListener('start', () => { moving++; goal = null; mark(null); });
   bar.addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b) return;
     if (b.dataset.view) { mark(b.dataset.view); look(b.dataset.view); }
-    if (b.dataset.zoom) { zoom = Math.min(2.4, Math.max(0.8, zoom * Number(b.dataset.zoom))); setDistance(); }
+    if (b.dataset.turn) nudge(Number(b.dataset.turn) * -Math.PI / 8, 0);
+    if (b.dataset.zoom) magnify(Number(b.dataset.zoom));
+  });
+  const magnify = (k) => { zoom = Math.min(2.4, Math.max(0.8, zoom * k)); setDistance(); };
+  canvas.addEventListener('keydown', (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const s = Math.PI / 12, act = { ArrowLeft: () => nudge(s, 0), ArrowRight: () => nudge(-s, 0), ArrowUp: () => nudge(0, -s), ArrowDown: () => nudge(0, s), '+': () => magnify(1.2), '=': () => magnify(1.2), '-': () => magnify(1 / 1.2) }[ev.key];
+    if (act) { ev.preventDefault(); act(); }
   });
 
   new T.GLTFLoader().load('model/amplifier.glb', (g) => {
@@ -98,14 +120,17 @@ function start() {
     });
     const wanted = new URLSearchParams(location.search).get('view');
     const first = VIEWS[wanted] ? wanted : 'corner';
-    camera.position.set(...VIEWS[first]);
+    camera.position.set(...VIEWS[wanted || calm ? first : 'right']);
     mark(first);
     stage.append(canvas);
     resize();
     new ResizeObserver(resize).observe(stage);
     stage.classList.add('live');
     bar.hidden = false;
-    note.textContent = 'Drag to turn it.';
+    note.textContent = matchMedia('(pointer: coarse)').matches ? 'Drag to turn it, or use the buttons.' : 'Drag to turn it, or use the arrow keys.';
+    if (!wanted && !calm) new IntersectionObserver((e, o) => {      // one turn into place shows that it moves
+      if (e[0].isIntersecting) { o.disconnect(); if (bar.querySelector('[data-view=corner][aria-pressed=true]')) { look('corner'); } }
+    }, { threshold: 0.5 }).observe(stage);
   }, undefined, () => { note.textContent = 'The 3D model could not be loaded. The pictures below show every side.'; });
 }
 

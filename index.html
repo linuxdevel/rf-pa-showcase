@@ -7,146 +7,189 @@
 <title>300 W HF amplifier design by LA8OGA</title>
 <meta name="description" content="Design of a 300 W HF power amplifier for 1.8 to 30 MHz that runs from a 13.8 V battery. Not built yet: computer renderings, 3D view and design figures.">
 <meta name="copyright" content="Copyright (c) 2026 LA8OGA. All rights reserved.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090a">
 <meta property="og:title" content="300 W HF amplifier design by LA8OGA">
 <meta property="og:description" content="Design of a 300 W HF power amplifier for 1.8 to 30 MHz that runs from a 13.8 V battery. Not built yet: computer renderings, 3D view and design figures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://linuxdevel.github.io/rf-pa-showcase/">
-<meta property="og:image" content="https://linuxdevel.github.io/rf-pa-showcase/img/front-left.jpg">
+<meta property="og:image" content="https://linuxdevel.github.io/rf-pa-showcase/img/share.jpg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="viewer.js"></script>
+<script type="module" src="app.js"></script>
 </head>
 <body>
-<main>
-<section class="top"><div class="wrap">
-<h1>300 watts of HF from a 13.8 V battery</h1>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+<symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="1.6" class="f"/></symbol>
+<symbol id="i-calc" viewBox="0 0 16 16"><path d="M3 5.5h10M3 10.5h10"/></symbol>
+<symbol id="i-sim" viewBox="0 0 16 16"><path d="M1.5 8c2-6.5 4.500-6.500 6.500 0s4.500 6.500 6.500 0"/></symbol>
+<symbol id="i-est" viewBox="0 0 16 16"><path d="M2.500 6.500c2-2.500 3.700-2.500 5.500-1s3.500 1.500 5.500-1M2.500 11.500c2-2.500 3.700-2.500 5.500-1s3.500 1.500 5.500-1"/></symbol>
+<symbol id="i-design" viewBox="0 0 16 16"><path d="M2.500 13.500v-11l11 11zM5.500 10.500v-2.500l2.500 2.500z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-tl" viewBox="0 0 24 24"><path d="M4 9h10a5 5 0 010 10h-3M8 5L4 9l4 4"/></symbol>
+<symbol id="i-tr" viewBox="0 0 24 24"><path d="M20 9H10a5 5 0 000 10h3M16 5l4 4-4 4"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+<a class="mark" href="#top">LA8OGA</a>
+<nav aria-label="On this page"><ul>
+<li><a href="#view-3d">3D view</a></li><li><a href="#why">Why</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#inside">Inside</a></li><li><a href="#specs">Specifications</a></li><li><a href="#status">Status</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="top">
+<div class="shot"><img src="img/front-left-960.webp" srcset="img/front-left-480.webp 480w, img/front-left-960.webp 960w, img/front-left-1920.webp 1920w" sizes="(max-width: 900px) 130vw, 75vw" width="1920" height="1200" alt="Rendering of the amplifier: a low anthracite box with a touch display, two round buttons and a honeycomb air inlet" fetchpriority="high"></div>
+<div class="wrap">
+<h1>300 watts of HF from a 13.8&nbsp;V battery</h1>
 <p class="lead">One box between your radio and your antenna. It covers 160 to 10 metres, picks its own filter and protects itself without waiting for software.</p>
-<p class="status"><strong>This is a design. No amplifier has been built or measured.</strong> The pictures are computer renderings. Each figure is a design target, a calculation, a simulation or an estimate, and the tables say which.</p>
-<div class="hero"><img src="img/front-left.jpg" width="1920" height="1200" alt="Rendering of the amplifier: a low anthracite box with a touch display, two round buttons and a honeycomb air inlet"></div>
-<dl class="key">
+<p class="notice"><strong>This is a design. No amplifier has been built or measured.</strong> The pictures are computer renderings. Each figure is a design target, a calculation, a simulation or an estimate, and the tables say which.</p>
+</div>
+<div class="wrap"><dl class="key">
 <div><dt>Output, target</dt><dd>300 W PEP</dd></div>
 <div><dt>Range</dt><dd>1.8 to 30 MHz</dd></div>
 <div><dt>Drive, target</dt><dd>5 W</dd></div>
 <div><dt>Supply</dt><dd>13.8 V DC</dd></div>
-</dl>
-</div></section>
+</dl></div>
+</section>
 
-<section class="turn" id="view-3d"><div class="wrap">
-<h2>Turn it around</h2>
-<p>A simplified model of the outside. The screen shows example values.</p>
-<div id="stage"><img src="img/front-left-s.jpg" alt=""></div>
-<div id="views" role="group" aria-label="Choose a side" hidden>
-<button type="button" data-view="front" aria-pressed="false">Front</button>
-<button type="button" data-view="back" aria-pressed="false">Back</button>
-<button type="button" data-view="left" aria-pressed="false">Left</button>
-<button type="button" data-view="right" aria-pressed="false">Right</button>
-<button type="button" data-view="top" aria-pressed="false">Top</button>
-<button type="button" data-view="corner" aria-pressed="false">Corner</button>
-<button type="button" data-zoom="1.2" aria-label="Zoom in">+</button>
-<button type="button" data-zoom="0.8333" aria-label="Zoom out">&minus;</button>
+<section class="turn" id="view-3d" aria-labelledby="h-3d">
+<div class="wrap head"><h2 id="h-3d">Turn it around</h2><p>A simplified model of the outside. The screen shows example values.</p></div>
+<div id="stage" tabindex="-1"><img src="img/front-left-960.webp" srcset="img/front-left-480.webp 480w, img/front-left-960.webp 960w, img/front-left-1920.webp 1920w" sizes="100vw" width="1920" height="1200" alt="" loading="lazy" decoding="async" class="poster"></div>
+<div class="wrap">
+<div id="views" hidden>
+<div role="group" aria-label="Choose a side" class="seg">
+<button type="button" data-view="corner" aria-pressed="false">Corner</button><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="right" aria-pressed="false">Right</button><button type="button" data-view="back" aria-pressed="false">Back</button><button type="button" data-view="left" aria-pressed="false">Left</button><button type="button" data-view="top" aria-pressed="false">Top</button>
 </div>
-<p id="stage-note" role="status">Loading the 3D model.</p>
+<div role="group" aria-label="Turn and zoom" class="tools">
+<button type="button" data-turn="-1" aria-label="Turn left"><svg aria-hidden="true"><use href="#i-tl"/></svg></button><button type="button" data-turn="1" aria-label="Turn right"><svg aria-hidden="true"><use href="#i-tr"/></svg></button><button type="button" data-zoom="0.8333" aria-label="Zoom out"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><button type="button" data-zoom="1.2" aria-label="Zoom in"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+</div>
+</div>
+<p id="stage-note" role="status"></p>
 <noscript><p>The 3D view needs JavaScript. The pictures below show every side.</p></noscript>
-</div></section>
+</div>
+</section>
 
-<section><div class="wrap">
-<h2>Why it is worth building</h2>
-<div class="why">
-<div><h3>Full power as the battery sags</h3><p>A built-in converter raises the battery voltage to 50 V for the output transistors. By calculation it holds full power down to about 11 V.</p></div>
-<div><h3>Protection that needs no software</h3><p>High SWR, too much current, overdrive, overvoltage or heat trips a hardware latch. It cuts the transistor supply in an estimated 6.5 microseconds. A separate controller adds slower limits, and the display is never needed for safety.</p></div>
-<div><h3>A clean signal</h3><p>Six filters cover the bands. In simulation the worst harmonic is at -57 dBc. The US limit for amateur stations below 30 MHz is -43 dBc.</p></div>
-<div><h3>Quiet when you listen</h3><p>The converter stops on receive, so its switching noise stops too. The fans are set to stand still below 40 °C and to change speed slowly.</p></div>
-<div><h3>It follows your radio</h3><p>The amplifier measures the drive frequency and selects the filter itself. If it is unsure, your radio goes straight through to the antenna at its own power.</p></div>
-<div><h3>Closed metal rooms</h3><p>The output stage, the filters and the control board sit behind their own aluminium walls. In simulation, harmonics radiated from the box stay below -80 dBc without any gasket.</p></div>
+<section id="why" aria-labelledby="h-why"><div class="wrap">
+<h2 id="h-why">Why it is worth building</h2>
+<div class="bands">
+<h3>It follows your radio</h3>
+<p>The amplifier measures the drive frequency and selects one of six filters itself. If it is unsure, your radio goes straight through to the antenna at its own power.</p>
+<div class="dialbox" tabindex="0" role="region" aria-label="Tuning scale"><svg class="dial" viewBox="0 0 1000 178" role="img" aria-labelledby="dial-t"><title id="dial-t">Tuning scale from 1.8 to 30 MHz. The amateur bands from 160 to 10 metres are marked, each with the filter that covers it. 26 to 28 MHz is blocked.</title><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hl"/></pattern></defs><path class="flt" d="M31.9 34v-10H80.7v10"/><text class="fl" x="56.3" y="15">160</text><path class="flt" d="M251.8 34v-10H309.9v10"/><text class="fl" x="280.9" y="15">80</text><path class="flt" d="M389.0 34v-10H508.8v10"/><text class="fl" x="448.9" y="15">60/40</text><path class="flt" d="M602.2 34v-10H732.3v10"/><text class="fl" x="667.3" y="15">30/20</text><path class="flt" d="M794.5 34v-10H865.2v10"/><text class="fl" x="829.9" y="15">17/15</text><path class="flt" d="M900.4 34v-10H972.8v10"/><text class="fl" x="936.6" y="15">12/10</text><line class="tk" x1="38.9" x2="38.9" y1="104" y2="116"/><line class="tb" x1="73.7" x2="73.7" y1="96" y2="116"/><text class="mhz" x="73.7" y="138">2</text><line class="tk" x1="105.3" x2="105.3" y1="104" y2="116"/><line class="tk" x1="134.0" x2="134.0" y1="104" y2="116"/><line class="tk" x1="160.5" x2="160.5" y1="104" y2="116"/><line class="tk" x1="185.0" x2="185.0" y1="104" y2="116"/><line class="tb" x1="207.8" x2="207.8" y1="96" y2="116"/><text class="mhz" x="207.8" y="138">3</text><line class="tk" x1="229.1" x2="229.1" y1="104" y2="116"/><line class="tk" x1="249.2" x2="249.2" y1="104" y2="116"/><line class="tk" x1="268.1" x2="268.1" y1="104" y2="116"/><line class="tk" x1="286.0" x2="286.0" y1="104" y2="116"/><line class="tk" x1="302.9" x2="302.9" y1="104" y2="116"/><line class="tk" x1="319.1" x2="319.1" y1="104" y2="116"/><line class="tk" x1="334.4" x2="334.4" y1="104" y2="116"/><line class="tk" x1="349.1" x2="349.1" y1="104" y2="116"/><line class="tk" x1="363.2" x2="363.2" y1="104" y2="116"/><line class="tb" x1="376.7" x2="376.7" y1="96" y2="116"/><text class="mhz" x="376.7" y="138">5</text><line class="tk" x1="408.2" x2="408.2" y1="104" y2="116"/><line class="tk" x1="437.0" x2="437.0" y1="104" y2="116"/><line class="tk" x1="463.5" x2="463.5" y1="104" y2="116"/><line class="tb" x1="488.0" x2="488.0" y1="96" y2="116"/><text class="mhz" x="488.0" y="138">7</text><line class="tk" x1="510.8" x2="510.8" y1="104" y2="116"/><line class="tk" x1="532.1" x2="532.1" y1="104" y2="116"/><line class="tk" x1="552.2" x2="552.2" y1="104" y2="116"/><line class="tk" x1="571.1" x2="571.1" y1="104" y2="116"/><line class="tk" x1="588.9" x2="588.9" y1="104" y2="116"/><line class="tb" x1="605.9" x2="605.9" y1="96" y2="116"/><text class="mhz" x="605.9" y="138">10</text><line class="tk" x1="637.4" x2="637.4" y1="104" y2="116"/><line class="tk" x1="666.2" x2="666.2" y1="104" y2="116"/><line class="tk" x1="692.7" x2="692.7" y1="104" y2="116"/><line class="tb" x1="717.2" x2="717.2" y1="96" y2="116"/><text class="mhz" x="717.2" y="138">14</text><line class="tk" x1="740.0" x2="740.0" y1="104" y2="116"/><line class="tk" x1="761.3" x2="761.3" y1="104" y2="116"/><line class="tk" x1="781.4" x2="781.4" y1="104" y2="116"/><line class="tk" x1="800.3" x2="800.3" y1="104" y2="116"/><line class="tk" x1="818.1" x2="818.1" y1="104" y2="116"/><line class="tb" x1="835.1" x2="835.1" y1="96" y2="116"/><text class="mhz" x="835.1" y="138">20</text><line class="tk" x1="851.2" x2="851.2" y1="104" y2="116"/><line class="tk" x1="866.6" x2="866.6" y1="104" y2="116"/><line class="tk" x1="881.3" x2="881.3" y1="104" y2="116"/><line class="tk" x1="895.4" x2="895.4" y1="104" y2="116"/><line class="tk" x1="908.9" x2="908.9" y1="104" y2="116"/><line class="tk" x1="921.8" x2="921.8" y1="104" y2="116"/><line class="tk" x1="934.3" x2="934.3" y1="104" y2="116"/><line class="tk" x1="946.3" x2="946.3" y1="104" y2="116"/><line class="tk" x1="957.9" x2="957.9" y1="104" y2="116"/><line class="tb" x1="969.2" x2="969.2" y1="96" y2="116"/><text class="mhz" x="969.2" y="138">30</text><rect x="921.8" y="44" width="24.5" height="72" fill="url(#hatch)" class="blk"/><path class="lead-l" d="M934.1 118v30H898.1"/><text class="bl" x="895.4" y="153">26 to 28 MHz blocked</text><line class="bn" x1="56.8" x2="56.8" y1="68" y2="116"/><text class="bt" x="56.8" y="60" style="text-anchor:middle">160</text><line class="bn" x1="281.6" x2="281.6" y1="68" y2="116"/><text class="bt" x="281.6" y="60" style="text-anchor:middle">80</text><line class="bn" x1="399.1" x2="399.1" y1="68" y2="116"/><text class="bt" x="399.1" y="60" style="text-anchor:middle">60</text><line class="bn" x1="495.0" x2="495.0" y1="68" y2="116"/><text class="bt" x="495.0" y="60" style="text-anchor:middle">40</text><line class="bn" x1="609.8" x2="609.8" y1="68" y2="116"/><text class="bt" x="609.8" y="60" style="text-anchor:middle">30</text><line class="bn" x1="721.1" x2="721.1" y1="68" y2="116"/><text class="bt" x="721.1" y="60" style="text-anchor:middle">20</text><line class="bn" x1="802.1" x2="802.1" y1="68" y2="116"/><text class="bt" x="802.1" y="60" style="text-anchor:middle">17</text><line class="bn" x1="854.4" x2="854.4" y1="68" y2="116"/><text class="bt" x="854.4" y="60" style="text-anchor:middle">15</text><line class="bn" x1="908.1" x2="908.1" y1="68" y2="116"/><text class="bt" x="917.1" y="60" style="text-anchor:end">12</text><line class="bn" x1="956.2" x2="956.2" y1="68" y2="116"/><text class="bt" x="947.2" y="60" style="text-anchor:start">10</text><line class="base" x1="20" x2="980" y1="116" y2="116"/><text class="un" x="20" y="172">MHz</text></svg></div>
+<p class="fine">Brackets: the six filters. Lit marks: amateur bands in metres.</p>
+</div>
+<div class="two">
+<div><h3>Protection that needs no software</h3><p>High SWR, too much current, overdrive, overvoltage or heat trips a hardware latch. A separate controller adds slower limits, and the display is never needed for safety.</p>
+<p class="big"><b>6.5 µs</b> <span>to cut the supply to the output transistors</span> <span class="basis"><svg aria-hidden="true"><use href="#i-est"/></svg>Estimated</span></p></div>
+<div><h3>Full power as the battery sags</h3><p>A built-in converter raises the battery voltage to 50 V for the output transistors. By calculation it holds full power down to about 11 V.</p>
+<p class="big"><b>11 V</b> <span>is the approximate lowest battery voltage for full power</span> <span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></p></div>
+</div>
+<div class="clean">
+<div><h3>A clean signal</h3><p>Six filters cover the bands. In simulation the worst harmonic is at &minus;57 dBc. The US limit for amateur stations below 30 MHz is &minus;43 dBc. A longer bar is better.</p>
+<p><span class="basis"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulated</span></p><p class="fine">Simulated on the circuit board copper. The harmonic levels depend on an assumed signal from the output stage.</p></div>
+<table class="filters"><thead><tr><th scope="col">Filter</th><th scope="col">SWR</th><th scope="col">Loss</th><th scope="col"><span class="hd">Worst harmonic<span class="lim" aria-hidden="true">US limit &minus;43 dBc</span></span></th></tr></thead><tbody>
+<tr><th scope="row">160 m</th><td>1.02</td><td>0.18 dB</td><td><span class="bar"><span class="track" aria-hidden="true"><span style="--v:81.4%"></span></span><span class="n">&minus;57 dBc</span></span></td></tr>
+<tr><th scope="row">80 m</th><td>1.04</td><td>0.21 dB</td><td><span class="bar"><span class="track" aria-hidden="true"><span style="--v:85.7%"></span></span><span class="n">&minus;60 dBc</span></span></td></tr>
+<tr><th scope="row">60/40 m</th><td>1.06</td><td>0.27 dB</td><td><span class="bar"><span class="track" aria-hidden="true"><span style="--v:82.9%"></span></span><span class="n">&minus;58 dBc</span></span></td></tr>
+<tr><th scope="row">30/20 m</th><td>1.14</td><td>0.31 dB</td><td><span class="bar"><span class="track" aria-hidden="true"><span style="--v:84.3%"></span></span><span class="n">&minus;59 dBc</span></span></td></tr>
+<tr><th scope="row">17/15 m</th><td>1.08</td><td>0.24 dB</td><td><span class="bar"><span class="track" aria-hidden="true"><span style="--v:87.1%"></span></span><span class="n">&minus;61 dBc</span></span></td></tr>
+<tr><th scope="row">12/10 m</th><td>1.08</td><td>0.26 dB</td><td><span class="bar"><span class="track" aria-hidden="true"><span style="--v:91.4%"></span></span><span class="n">&minus;64 dBc</span></span></td></tr>
+</tbody></table>
+</div>
+<div class="two plain">
+<div><h3>Quiet when you listen</h3><p>The converter stops on receive, so its switching noise stops too. The fans are set to stand still below 40&nbsp;°C and to change speed slowly.</p></div>
+<div><h3>Closed metal rooms</h3><p>The output stage, the filters and the control board sit behind their own aluminium walls. In simulation, harmonics radiated from the box stay below &minus;80 dBc without any gasket.</p></div>
 </div>
 </div></section>
 
-<section class="turn"><div class="wrap">
-<h2>Every side</h2>
-<p>Rendered from the sheet metal design. Connectors and buttons are simplified shapes. Select a picture to see it larger.</p>
-<div class="sides">
-<figure class="big"><a href="img/front-left.jpg"><img src="img/front-left-s.jpg" width="960" height="600" loading="lazy" alt="The amplifier from the front left, a wide, low anthracite box with a lit display"></a><figcaption>Front, from the left</figcaption></figure>
-<figure class="big"><a href="img/front-right.jpg"><img src="img/front-right-s.jpg" width="960" height="600" loading="lazy" alt="The amplifier from the front right, showing the air inlet and the buttons"></a><figcaption>Front, from the right</figcaption></figure>
-<figure><a href="img/front.jpg"><img src="img/front-s.jpg" width="960" height="600" loading="lazy" alt="Straight view of the front panel: display on the left, power and operate buttons in the middle, air inlet on the right"></a><figcaption>Front</figcaption></figure>
-<figure><a href="img/left.jpg"><img src="img/left-s.jpg" width="960" height="600" loading="lazy" alt="Straight view of the left side with one small honeycomb air inlet"></a><figcaption>Left side</figcaption></figure>
-<figure><a href="img/right.jpg"><img src="img/right-s.jpg" width="960" height="600" loading="lazy" alt="Straight view of the right side with one small honeycomb air inlet"></a><figcaption>Right side</figcaption></figure>
-<figure><a href="img/back.jpg"><img src="img/back-s.jpg" width="960" height="600" loading="lazy" alt="Straight view of the back panel: antenna and radio sockets, network, USB-C, rig control, two fans and the battery sockets"></a><figcaption>Back</figcaption></figure>
-<figure><a href="img/top.jpg"><img src="img/top-s.jpg" width="960" height="600" loading="lazy" alt="The amplifier seen from above: a plain lid with screws along the front and back edges"></a><figcaption>Top</figcaption></figure>
-<figure><a href="img/low.jpg"><img src="img/low-s.jpg" width="960" height="600" loading="lazy" alt="The amplifier seen from table height, standing on rubber feet"></a><figcaption>From table height</figcaption></figure>
-<figure class="big"><a href="img/back-left.jpg"><img src="img/back-left-s.jpg" width="960" height="600" loading="lazy" alt="The back of the amplifier seen at an angle, with the fans and the red and black battery sockets nearest"></a><figcaption>Back, fans and battery side</figcaption></figure>
-<figure class="big"><a href="img/back-right.jpg"><img src="img/back-right-s.jpg" width="960" height="600" loading="lazy" alt="The back of the amplifier seen at an angle, with the antenna and radio sockets nearest"></a><figcaption>Back, antenna side</figcaption></figure>
-</div>
-</div></section>
-
-<section><div class="wrap">
-<h2>Inside</h2>
-<p>The converter and output stage share one heatsink. The filters sit in a room of their own under the control board.</p>
-<div class="sides">
-<figure class="big"><a href="img/open.jpg"><img src="img/open-s.jpg" width="960" height="600" loading="lazy" alt="The amplifier with its lid off: aluminium walls divide it into closed rooms, with cables between the boards"></a><figcaption>Outer lid off</figcaption></figure>
-<figure class="big"><a href="img/inside.jpg"><img src="img/inside-s.jpg" width="960" height="600" loading="lazy" alt="The amplifier from behind with all lids off, showing ring-core transformers, red filter coils and the converter"></a><figcaption>All lids off, from behind</figcaption></figure>
-</div>
-</div></section>
-
-<section class="turn" id="specs"><div class="wrap">
-<h2>Technical specifications</h2>
-<p>Nothing here is measured. Bench tests on the first amplifier will decide.</p>
-<div class="scroll spec"><table><caption>Radio</caption><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
-<tr><th scope="row">Output power</th><td>300 W PEP, and 300 W continuous, into 50 ohm</td><td>Design target</td></tr>
-<tr><th scope="row">Frequency range</th><td>1.8 to 30 MHz: 160 to 10 m, with 60 and 30 m. 26 to 28 MHz is blocked</td><td>By design</td></tr>
-<tr><th scope="row">Drive</th><td>5 W for full output (17.8 dB gain)</td><td>Design target</td></tr>
-<tr><th scope="row">Gain control</th><td>0 to -7 dB in 1 dB steps, stored for each band</td><td>By design</td></tr>
-<tr><th scope="row">Output stage</th><td>Two LDMOS transistors in push-pull on 50 V</td><td>By design</td></tr>
-<tr><th scope="row">Harmonics</th><td>-50 dBc or better</td><td>Design target</td></tr>
-<tr><th scope="row">Distortion, two-tone</th><td>Third order 23 to 25 dB below each tone at full power, about 30 dB at half power. Simulated with a similar transistor</td><td>Simulated</td></tr>
-<tr><th scope="row">Transmit delay</th><td>28 ms after a short pause, up to 40 ms after a long one. Set the radio to 40 ms or more</td><td>Calculated</td></tr>
-</tbody></table></div>
-<div class="scroll bands"><table><caption>The six filters, simulated on the circuit board copper</caption><thead><tr><th scope="col">Filter</th><th scope="col">SWR</th><th scope="col">Loss</th><th scope="col">Worst harmonic</th></tr></thead><tbody>
-<tr><th scope="row">160 m</th><td>1.02</td><td>0.18 dB</td><td>-57 dBc</td></tr>
-<tr><th scope="row">80 m</th><td>1.04</td><td>0.21 dB</td><td>-60 dBc</td></tr>
-<tr><th scope="row">60/40 m</th><td>1.06</td><td>0.27 dB</td><td>-58 dBc</td></tr>
-<tr><th scope="row">30/20 m</th><td>1.14</td><td>0.31 dB</td><td>-59 dBc</td></tr>
-<tr><th scope="row">17/15 m</th><td>1.08</td><td>0.24 dB</td><td>-61 dBc</td></tr>
-<tr><th scope="row">12/10 m</th><td>1.08</td><td>0.26 dB</td><td>-64 dBc</td></tr>
-</tbody></table></div>
-<p class="fine">The harmonic levels depend on an assumed signal from the output stage.</p>
-<div class="scroll spec"><table><caption>Power and cooling</caption><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
-<tr><th scope="row">Supply</th><td>13.8 V DC. Needs 11.6 to 15 V to start and runs down to about 10.6 V</td><td>Design target</td></tr>
-<tr><th scope="row">Current at 300 W</th><td>47 A at 13.8 V, 59 A at 11 V</td><td>Calculated</td></tr>
-<tr><th scope="row">Cooling</th><td>Extruded heatsink and two 92 mm fans that stand still below 40 °C</td><td>By design</td></tr>
-<tr><th scope="row">Heatsink temperature</th><td>61 °C at 70 % fan speed: 300 W carrier, 35 °C room, worst case</td><td>Calculated</td></tr>
-<tr><th scope="row">Fan noise at 1 m</th><td>32 dB(A) at 70 % speed, 40 dB(A) at full speed</td><td>Calculated</td></tr>
-</tbody></table></div>
-<div class="scroll spec"><table><caption>Protection</caption><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
-<tr><th scope="row">Hardware trip time</th><td>6.5 microseconds to cut the 50 V supply to the transistors</td><td>Estimated</td></tr>
-<tr><th scope="row">Reflected power</th><td>Trips at 75 W, which is 3:1 SWR at 300 W</td><td>By design</td></tr>
-<tr><th scope="row">Drain current</th><td>Trips at 15 A</td><td>By design</td></tr>
-<tr><th scope="row">Overdrive</th><td>Trips at 7 W</td><td>By design</td></tr>
-<tr><th scope="row">Overvoltage</th><td>Trips above 56 V on the 50 V supply</td><td>By design</td></tr>
-<tr><th scope="row">Heat</th><td>Separate 85 °C switch. It also trips if its cable falls off</td><td>By design</td></tr>
-</tbody></table></div>
-<div class="scroll spec"><table><caption>Box and connections</caption><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
-<tr><th scope="row">Size</th><td>437 x 138 x 430 mm (W x H x D), plus 12 mm feet</td><td>By design</td></tr>
-<tr><th scope="row">Material</th><td>Aluminium, 2 mm covers and 3 mm panels, anthracite paint with white lettering</td><td>By design</td></tr>
-<tr><th scope="row">Radio and antenna</th><td>Two SO-239 sockets, PTT socket</td><td>By design</td></tr>
-<tr><th scope="row">Rig control</th><td>15-pin socket for the frequency and transmit signals of the radio, isolated. Software not written yet</td><td>By design</td></tr>
-<tr><th scope="row">Data</th><td>Network and USB-C sockets</td><td>By design</td></tr>
-<tr><th scope="row">Battery</th><td>Separate red and black high-current sockets, and a ground stud</td><td>By design</td></tr>
-</tbody></table></div>
-</div></section>
-
-<section><div class="wrap">
-<h2>What is left to do</h2>
-<ul class="todo">
-<li>The main circuit boards are drawn and checked by computer. They still need review by a person before anything is ordered.</li>
-<li>The 5 V supply and the software for the touch display are in development. So is remote control over the network.</li>
-<li>The first amplifier must be built, tested step by step and measured.</li>
-<li>It has no approvals and is not for sale. With 17.8 dB of gain it is above the 15 dB that US rules allow for amplifiers sold to amateurs, so a version for sale would need changes.</li>
+<section id="pictures" aria-labelledby="h-pic"><div class="wrap">
+<div class="head"><h2 id="h-pic">Every side</h2><p>Rendered from the sheet metal design. Connectors and buttons are simplified shapes. Select a picture to see it larger.</p></div>
+<ul class="grid">
+<li class="w6"><a href="img/front-left-1920.webp" data-shot><span class="im"><img src="img/front-left-960.webp" srcset="img/front-left-480.webp 480w, img/front-left-960.webp 960w, img/front-left-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1200" alt="The amplifier from the front left, a wide, low anthracite box with a lit display" loading="lazy" decoding="async"></span><span class="cap">Front, from the left</span></a></li>
+<li class="w6"><a href="img/back-left-1920.webp" data-shot><span class="im"><img src="img/back-left-960.webp" srcset="img/back-left-480.webp 480w, img/back-left-960.webp 960w, img/back-left-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1200" alt="The back of the amplifier seen at an angle, with the fans and the red and black battery sockets nearest" loading="lazy" decoding="async"></span><span class="cap">Back, fans and battery side</span></a></li>
+<li class="w4"><a href="img/front-right-1920.webp" data-shot><span class="im"><img src="img/front-right-960.webp" srcset="img/front-right-480.webp 480w, img/front-right-960.webp 960w, img/front-right-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="The amplifier from the front right, showing the air inlet and the buttons" loading="lazy" decoding="async"></span><span class="cap">Front, from the right</span></a></li>
+<li class="w4"><a href="img/back-right-1920.webp" data-shot><span class="im"><img src="img/back-right-960.webp" srcset="img/back-right-480.webp 480w, img/back-right-960.webp 960w, img/back-right-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="The back of the amplifier seen at an angle, with the antenna and radio sockets nearest" loading="lazy" decoding="async"></span><span class="cap">Back, antenna side</span></a></li>
+<li class="w4"><a href="img/low-1920.webp" data-shot><span class="im"><img src="img/low-960.webp" srcset="img/low-480.webp 480w, img/low-960.webp 960w, img/low-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="The amplifier seen from table height, standing on rubber feet" loading="lazy" decoding="async"></span><span class="cap">From table height</span></a></li>
+<li class="w6 flat"><a href="img/front-1920.webp" data-shot><span class="im"><img src="img/front-960.webp" srcset="img/front-480.webp 480w, img/front-960.webp 960w, img/front-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1200" alt="Straight view of the front panel: display on the left, power and operate buttons in the middle, air inlet on the right" loading="lazy" decoding="async"></span><span class="cap">Front</span></a></li>
+<li class="w6 flat"><a href="img/back-1920.webp" data-shot><span class="im"><img src="img/back-960.webp" srcset="img/back-480.webp 480w, img/back-960.webp 960w, img/back-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 50vw" width="1920" height="1200" alt="Straight view of the back panel: antenna and radio sockets, network, USB-C, rig control, two fans and the battery sockets" loading="lazy" decoding="async"></span><span class="cap">Back</span></a></li>
+<li class="w4"><a href="img/left-1920.webp" data-shot><span class="im"><img src="img/left-960.webp" srcset="img/left-480.webp 480w, img/left-960.webp 960w, img/left-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="Straight view of the left side with one small honeycomb air inlet" loading="lazy" decoding="async"></span><span class="cap">Left side</span></a></li>
+<li class="w4"><a href="img/right-1920.webp" data-shot><span class="im"><img src="img/right-960.webp" srcset="img/right-480.webp 480w, img/right-960.webp 960w, img/right-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="Straight view of the right side with one small honeycomb air inlet" loading="lazy" decoding="async"></span><span class="cap">Right side</span></a></li>
+<li class="w4"><a href="img/top-1920.webp" data-shot><span class="im"><img src="img/top-960.webp" srcset="img/top-480.webp 480w, img/top-960.webp 960w, img/top-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="The amplifier seen from above: a plain lid with screws along the front and back edges" loading="lazy" decoding="async"></span><span class="cap">Top</span></a></li>
 </ul>
+</div></section>
+
+<section id="inside" aria-labelledby="h-in"><div class="wrap">
+<div class="head"><h2 id="h-in">Inside</h2><p>The converter and output stage share one heatsink. The filters sit in a room of their own under the control board.</p></div>
+<figure class="rooms"><a href="img/inside-1920.webp" data-shot data-cap="All lids off, from behind"><img src="img/inside-960.webp" srcset="img/inside-480.webp 480w, img/inside-960.webp 960w, img/inside-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 80vw" width="1920" height="1200" alt="The amplifier from behind with all lids off, showing ring-core transformers, red filter coils and the converter" loading="lazy" decoding="async"></a>
+<span class="pin" style="left:36%;top:35%" aria-hidden="true">1</span><span class="pin" style="left:42%;top:59%" aria-hidden="true">2</span><span class="pin" style="left:67%;top:44%" aria-hidden="true">3</span><span class="pin" style="left:60%;top:23%" aria-hidden="true">4</span>
+<figcaption>All lids off, from behind</figcaption></figure>
+<div class="under"><ol class="legend"><li>Converter, 13.8 V to 50 V</li><li>Output stage</li><li>The six filters</li><li>Control board</li></ol>
+<div class="open"><a href="img/open-1920.webp" data-shot><span class="im"><img src="img/open-960.webp" srcset="img/open-480.webp 480w, img/open-960.webp 960w, img/open-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 45vw" width="1920" height="1200" alt="The amplifier with its lid off: aluminium walls divide it into closed rooms, with cables between the boards" loading="lazy" decoding="async"></span><span class="cap">Outer lid off</span></a></div></div>
+</div></section>
+
+<section id="specs" aria-labelledby="h-spec"><div class="wrap">
+<div class="head"><h2 id="h-spec">Technical specifications</h2><p>Nothing here is measured. Bench tests on the first amplifier will decide.</p></div>
+<div class="sheet">
+<aside><nav aria-label="Specification groups"><ul><li><a href="#s-radio">Radio</a></li><li><a href="#s-power">Power and cooling</a></li><li><a href="#s-protection">Protection</a></li><li><a href="#s-box">Box and connections</a></li></ul></nav>
+<dl class="how"><div><dt><span class="basis"><svg aria-hidden="true"><use href="#i-target"/></svg>Design target</span></dt><dd>What it is meant to reach</dd></div><div><dt><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></dt><dd>Worked out from formulas</dd></div><div><dt><span class="basis"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulated</span></dt><dd>From a computer model</dd></div><div><dt><span class="basis"><svg aria-hidden="true"><use href="#i-est"/></svg>Estimated</span></dt><dd>An approximate value</dd></div><div><dt><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></dt><dd>Set by the drawings</dd></div></dl></aside>
+<div><section class="group" id="s-radio" aria-labelledby="s-radio-h"><h3 id="s-radio-h">Radio</h3><table class="spec"><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
+<tr><th scope="row">Output power</th><td>300 W PEP, and 300 W continuous, into 50 ohm</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-target"/></svg>Design target</span></td></tr>
+<tr><th scope="row">Frequency range</th><td>1.8 to 30 MHz: 160 to 10 m, with 60 and 30 m. 26 to 28 MHz is blocked</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Drive</th><td>5 W for full output (17.8 dB gain)</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-target"/></svg>Design target</span></td></tr>
+<tr><th scope="row">Gain control</th><td>0 to &minus;7 dB in 1 dB steps, stored for each band</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Output stage</th><td>Two LDMOS transistors in push-pull on 50 V</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Harmonics</th><td>&minus;50 dBc or better</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-target"/></svg>Design target</span></td></tr>
+<tr><th scope="row">Distortion, two-tone</th><td>Third order 23 to 25 dB below each tone at full power, about 30 dB at half power. Simulated with a similar transistor</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-sim"/></svg>Simulated</span></td></tr>
+<tr><th scope="row">Transmit delay</th><td>28 ms after a short pause, up to 40 ms after a long one. Set the radio to 40 ms or more</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
+</tbody></table></section><section class="group" id="s-power" aria-labelledby="s-power-h"><h3 id="s-power-h">Power and cooling</h3><table class="spec"><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
+<tr><th scope="row">Supply</th><td>13.8 V DC. Needs 11.6 to 15 V to start and runs down to about 10.6 V</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-target"/></svg>Design target</span></td></tr>
+<tr><th scope="row">Current at 300 W</th><td>47 A at 13.8 V, 59 A at 11 V</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
+<tr><th scope="row">Cooling</th><td>Extruded heatsink and two 92 mm fans that stand still below 40 °C</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Heatsink temperature</th><td>61 °C at 70 % fan speed: 300 W carrier, 35 °C room, worst case</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
+<tr><th scope="row">Fan noise at 1 m</th><td>32 dB(A) at 70 % speed, 40 dB(A) at full speed</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
+</tbody></table></section><section class="group" id="s-protection" aria-labelledby="s-protection-h"><h3 id="s-protection-h">Protection</h3><table class="spec"><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
+<tr><th scope="row">Hardware trip time</th><td>6.5 microseconds to cut the 50 V supply to the transistors</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-est"/></svg>Estimated</span></td></tr>
+<tr><th scope="row">Reflected power</th><td>Trips at 75 W, which is 3:1 SWR at 300 W</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Drain current</th><td>Trips at 15 A</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Overdrive</th><td>Trips at 7 W</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Overvoltage</th><td>Trips above 56 V on the 50 V supply</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Heat</th><td>Separate 85 °C switch. It also trips if its cable falls off</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+</tbody></table></section><section class="group" id="s-box" aria-labelledby="s-box-h"><h3 id="s-box-h">Box and connections</h3><table class="spec"><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
+<tr><th scope="row">Size</th><td>437 × 138 × 430 mm (W × H × D), plus 12 mm feet</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Material</th><td>Aluminium, 2 mm covers and 3 mm panels, anthracite paint with white lettering</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Radio and antenna</th><td>Two SO-239 sockets, PTT socket</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Rig control</th><td>15-pin socket for the frequency and transmit signals of the radio, isolated. Software not written yet</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Data</th><td>Network and USB-C sockets</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Battery</th><td>Separate red and black high-current sockets, and a ground stud</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+</tbody></table></section></div>
+</div>
+</div></section>
+
+<section id="status" aria-labelledby="h-st"><div class="wrap">
+<h2 id="h-st">What is left to do</h2>
+<ol class="path">
+<li class="done"><b>Drawn</b><p>The circuit boards are drawn and checked by computer. That includes the 5 V supply, which is designed but not built.</p></li>
+<li class="now"><b>In development</b><p>The software for the touch display, and remote control over the network.</p></li>
+<li><b>Review</b><p>The boards still need review by a person before anything is ordered.</p></li>
+<li><b>Build and measure</b><p>The first amplifier must be built, tested step by step and measured.</p></li>
+</ol>
+<p class="approve"><strong>It has no approvals and is not for sale.</strong> With 17.8 dB of gain it is above the 15 dB that US rules allow for amplifiers sold to amateurs, so a version for sale would need changes.</p>
 </div></section>
 </main>
 <footer><div class="wrap">
 <p>Copyright (c) 2026 LA8OGA. All rights reserved.</p>
-<p>The 3D view uses three.js, under the <a href="vendor/three.LICENSE.txt">MIT licence</a>. This page sets no cookies and loads nothing from other sites.</p>
+<p>The 3D view uses three.js, under the <a href="vendor/three.LICENSE.txt">MIT licence</a>. The typeface is Barlow, under the <a href="fonts/Barlow.OFL.txt">SIL Open Font License</a>. This page sets no cookies and loads nothing from other sites.</p>
 </div></footer>
+<dialog id="box" aria-label="Picture viewer">
+<figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+<button type="button" data-do="prev" aria-label="Previous picture"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+<button type="button" data-do="next" autofocus aria-label="Next picture"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+<button type="button" data-do="close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+</dialog>
 </body>
 </html>
