@@ -39,7 +39,7 @@
 <header class="bar"><div class="wrap">
 <a class="mark" href="#top">LA8OGA</a>
 <nav aria-label="On this page"><ul>
-<li><a href="#view-3d">3D view</a></li><li><a href="#why">Why</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#inside">Inside</a></li><li><a href="#specs">Specifications</a></li><li><a href="#status">Status</a></li>
+<li><a href="#view-3d">3D view</a></li><li><a href="#why">Why</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#specs">Specifications</a></li><li><a href="#status">Status</a></li>
 </ul></nav>
 </div></header>
 <main id="main">
@@ -105,6 +105,10 @@
 <div><h3>Quiet when you listen</h3><p>The converter stops on receive, so its switching noise stops too. The fans are set to stand still below 40&nbsp;°C and to change speed slowly.</p></div>
 <div><h3>Closed metal rooms</h3><p>The output stage, the filters and the control board sit behind their own aluminium walls. In simulation, harmonics radiated from the box stay below &minus;80 dBc without any gasket.</p></div>
 </div>
+<div class="two plain">
+<div><h3>Control it from another room</h3><p>The pages of the touch display also open in a web browser on your home network, for mouse and keyboard. Remote control is off until you switch it on at the amplifier. If the contact is lost, the amplifier goes to standby. This is tested on a computer only, not on the real hardware.</p></div>
+<div><h3>Copper under the transistors</h3><p>Each output transistor is screwed straight to a thick copper plate, with no insulator between. The plate spreads the heat over the heatsink. The transistors are screwed down first and soldered last, so that nothing pulls on their leads.</p></div>
+</div>
 </div></section>
 
 <section id="pictures" aria-labelledby="h-pic"><div class="wrap">
@@ -121,15 +125,6 @@
 <li class="w4"><a href="img/right-1920.webp" data-shot><span class="im"><img src="img/right-960.webp" srcset="img/right-480.webp 480w, img/right-960.webp 960w, img/right-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="Straight view of the right side with one small honeycomb air inlet" loading="lazy" decoding="async"></span><span class="cap">Right side</span></a></li>
 <li class="w4"><a href="img/top-1920.webp" data-shot><span class="im"><img src="img/top-960.webp" srcset="img/top-480.webp 480w, img/top-960.webp 960w, img/top-1920.webp 1920w" sizes="(max-width: 700px) 50vw, 40vw" width="1920" height="1200" alt="The amplifier seen from above: a plain lid with screws along the front and back edges" loading="lazy" decoding="async"></span><span class="cap">Top</span></a></li>
 </ul>
-</div></section>
-
-<section id="inside" aria-labelledby="h-in"><div class="wrap">
-<div class="head"><h2 id="h-in">Inside</h2><p>The converter and output stage share one heatsink. The filters sit in a room of their own under the control board.</p></div>
-<figure class="rooms"><a href="img/inside-1920.webp" data-shot data-cap="All lids off, from behind"><img src="img/inside-960.webp" srcset="img/inside-480.webp 480w, img/inside-960.webp 960w, img/inside-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 80vw" width="1920" height="1200" alt="The amplifier from behind with all lids off, showing ring-core transformers, red filter coils and the converter" loading="lazy" decoding="async"></a>
-<span class="pin" style="left:36%;top:35%" aria-hidden="true">1</span><span class="pin" style="left:42%;top:59%" aria-hidden="true">2</span><span class="pin" style="left:67%;top:44%" aria-hidden="true">3</span><span class="pin" style="left:60%;top:23%" aria-hidden="true">4</span>
-<figcaption>All lids off, from behind</figcaption></figure>
-<div class="under"><ol class="legend"><li>Converter, 13.8 V to 50 V</li><li>Output stage</li><li>The six filters</li><li>Control board</li></ol>
-<div class="open"><a href="img/open-1920.webp" data-shot><span class="im"><img src="img/open-960.webp" srcset="img/open-480.webp 480w, img/open-960.webp 960w, img/open-1920.webp 1920w" sizes="(max-width: 700px) 100vw, 45vw" width="1920" height="1200" alt="The amplifier with its lid off: aluminium walls divide it into closed rooms, with cables between the boards" loading="lazy" decoding="async"></span><span class="cap">Outer lid off</span></a></div></div>
 </div></section>
 
 <section id="specs" aria-labelledby="h-spec"><div class="wrap">
@@ -151,6 +146,7 @@
 <tr><th scope="row">Current at 300 W</th><td>47 A at 13.8 V, 59 A at 11 V</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
 <tr><th scope="row">Cooling</th><td>Extruded heatsink and two 92 mm fans that stand still below 40 °C</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
 <tr><th scope="row">Heatsink temperature</th><td>61 °C at 70 % fan speed: 300 W carrier, 35 °C room, worst case</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
+<tr><th scope="row">Transistor temperature</th><td>138 °C inside the transistor at full fan speed: 300 W carrier, 35 °C air, good heat paste joint. The design target is below 150 °C</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
 <tr><th scope="row">Fan noise at 1 m</th><td>32 dB(A) at 70 % speed, 40 dB(A) at full speed</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-calc"/></svg>Calculated</span></td></tr>
 </tbody></table></section><section class="group" id="s-protection" aria-labelledby="s-protection-h"><h3 id="s-protection-h">Protection</h3><table class="spec"><thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Basis</th></tr></thead><tbody>
 <tr><th scope="row">Hardware trip time</th><td>6.5 microseconds to cut the 50 V supply to the transistors</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-est"/></svg>Estimated</span></td></tr>
@@ -163,7 +159,8 @@
 <tr><th scope="row">Size</th><td>437 × 138 × 430 mm (W × H × D), plus 12 mm feet</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
 <tr><th scope="row">Material</th><td>Aluminium, 2 mm covers and 3 mm panels, anthracite paint with white lettering</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
 <tr><th scope="row">Radio and antenna</th><td>Two SO-239 sockets, PTT socket</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
-<tr><th scope="row">Rig control</th><td>15-pin socket for the frequency and transmit signals of the radio, isolated. Software not written yet</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Rig control</th><td>15-pin socket for the frequency and transmit signals of the radio, isolated. Software written and tested on a computer, not yet tried with a radio</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
+<tr><th scope="row">Remote control</th><td>Web pages and a REST interface over an encrypted connection. One administrator, and users with their own passwords. Tested on a computer only</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
 <tr><th scope="row">Data</th><td>Network and USB-C sockets</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
 <tr><th scope="row">Battery</th><td>Separate red and black high-current sockets, and a ground stud</td><td><span class="basis"><svg aria-hidden="true"><use href="#i-design"/></svg>By design</span></td></tr>
 </tbody></table></section></div>
@@ -174,7 +171,7 @@
 <h2 id="h-st">What is left to do</h2>
 <ol class="path">
 <li class="done"><b>Drawn</b><p>The circuit boards are drawn and checked by computer. That includes the 5 V supply, which is designed but not built.</p></li>
-<li class="now"><b>In development</b><p>The software for the touch display, and remote control over the network.</p></li>
+<li class="now"><b>In development</b><p>The software for the touch display, the radio connector and remote control is written and tested on a computer. It has not yet run on the real hardware.</p></li>
 <li><b>Review</b><p>The boards still need review by a person before anything is ordered.</p></li>
 <li><b>Build and measure</b><p>The first amplifier must be built, tested step by step and measured.</p></li>
 </ol>
